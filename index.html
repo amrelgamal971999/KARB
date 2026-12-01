@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>مقياس كرب ما بعد الصدمة لدافيدسون (PTSD Scale - DSM-IV)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Calm Arabic Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: {
+                        petrol: {
+                            DEFAULT: '#1E5B70',
+                            dark: '#154354',
+                            light: '#EBF5F8',
+                            border: '#CFE4EC',
+                        },
+                        slatewarm: '#334155',
+                        dim1: '#0E7490', // استعادة الخبرة الصادمة
+                        dim2: '#4F46E5', // تجنب الخبرة الصادمة
+                        dim3: '#D97706', // الاستثارة
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================
+           BASE CALM CLINICAL STYLING & IOS SUPPORT
+           ========================================= */
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        /* Prevent iOS Safari auto-zoom on form fields */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+
+        /* Comfortable touch targets (>= 44px) */
+        .touch-btn {
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Gentle Motion Graphics */
+        .fade-step {
+            animation: fadeStep 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeStep {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .q-slide {
+            animation: qSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes qSlide {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .svg-float {
+            animation: svgFloat 5s ease-in-out infinite;
+        }
+        @keyframes svgFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .svg-breathe {
+            transform-origin: center;
+            animation: svgBreathe 4.4s ease-in-out infinite;
+        }
+        @keyframes svgBreathe {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+
+        .option-btn {
+            transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+        }
+        .option-btn:active {
+            transform: scale(0.985);
+        }
+
+        .gauge-arc {
+            transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+        }
+
+        .toast-pop {
+            animation: toastPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes toastPop {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print-only elements hidden on screen */
+        .print-only {
+            display: none;
+        }
+
+        /* =========================================
+           DEDICATED PROFESSIONAL A4 PRINT LAYOUT
+           ========================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+
+            html, body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 10.5pt !important;
+                line-height: 1.5 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .report-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin-bottom: 12px !important;
+            }
+
+            .print-avoid-break {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .print-page-break {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+
+            table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==========================================
+         STICKY HEADER (Hidden on Print)
+         ========================================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 no-print" style="padding-top: var(--safe-top);">
+        <div class="max-w-[800px] mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-petrol text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight truncate">مقياس كرب ما بعد الصدمة لدافيدسون</h1>
+                    <div class="text-[11px] font-semibold text-petrol truncate" dir="ltr" style="text-align: right;">PTSD Scale according to DSM-IV</div>
+                </div>
+            </div>
+
+            <!-- Saved Cases Drawer Button -->
+            <button type="button" onclick="openSavedDrawer()" class="touch-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-petrol bg-slate-100/80 hover:bg-petrol-light border border-slate-200/80 transition-colors shrink-0">
+                <svg class="w-4 h-4 text-petrol" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                </svg>
+                <span class="hidden sm:inline">الحالات المحفوظة</span>
+                <span id="saved-count-badge" class="bg-petrol text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         3-STEP NAVIGATION STEPPER (Hidden on Print)
+         ========================================== -->
+    <div class="bg-white border-b border-slate-200/70 no-print">
+        <div class="max-w-[800px] mx-auto px-4 py-2.5">
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="goToStep(1)" id="stepper-1" class="touch-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                    <span class="step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+                    <span class="truncate">البيانات والتعليمات</span>
+                </button>
+                <button type="button" onclick="goToStep(2)" id="stepper-2" class="touch-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                    <span class="step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0">2</span>
+                    <span class="truncate">تطبيق البنود (17)</span>
+                </button>
+                <button type="button" onclick="goToStep(3)" id="stepper-3" class="touch-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                    <span class="step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0">3</span>
+                    <span class="truncate">التقرير النهائي</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SINGLE CENTERED COLUMN (max-width: 800px)
+         ========================================== -->
+    <main class="flex-1 w-full max-w-[800px] mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==========================================
+             STEP 1: البيانات والتعليمات الحرفية
+             ========================================== -->
+        <section id="step-1" class="fade-step space-y-5 no-print">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+
+                <!-- Welcoming Calm Lighthouse & Serene Waves SVG -->
+                <div class="rounded-2xl bg-gradient-to-l from-petrol-light via-slate-50 to-sky-50 border border-petrol-border p-4 mb-6 flex flex-col items-center justify-center overflow-hidden">
+                    <svg viewBox="0 0 460 155" class="w-full max-w-[420px] h-[140px] sm:h-[150px]" xmlns="http://www.w3.org/2000/svg" aria-label="رسمة منارة هادئة وأمواج مطمئنة ترمز للأمان النفسي والتوازن">
+                        <defs>
+                            <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.85"/>
+                                <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="#EBF5F8" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Soft Sky Horizon -->
+                        <circle cx="230" cy="54" r="68" fill="url(#beaconGlow)" class="svg-breathe"/>
+                        <!-- Gentle Light Beams -->
+                        <polygon points="230,44 70,18 70,66" fill="#FDE68A" opacity="0.24"/>
+                        <polygon points="230,44 390,18 390,66" fill="#FDE68A" opacity="0.24"/>
+
+                        <!-- Calm Lighthouse -->
+                        <g class="svg-float">
+                            <path d="M214 116 L220 56 H240 L246 116 Z" fill="#FFFFFF" stroke="#1E5B70" stroke-width="2.2"/>
+                            <rect x="218" y="76" width="24" height="10" fill="#1E5B70" opacity="0.18"/>
+                            <rect x="216" y="96" width="28" height="10" fill="#1E5B70" opacity="0.18"/>
+                            <rect x="219" y="42" width="22" height="14" rx="3" fill="#FEF3C7" stroke="#1E5B70" stroke-width="2"/>
+                            <path d="M216 42 L230 30 L244 42 Z" fill="#1E5B70"/>
+                            <circle cx="230" cy="49" r="4" fill="#F59E0B"/>
+                        </g>
+
+                        <!-- Gentle Waves -->
+                        <path d="M16 122 Q95 106, 174 122 T332 122 T444 122" fill="none" stroke="#1E5B70" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+                        <path d="M36 134 Q115 122, 194 134 T352 134 T424 134" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+                        <path d="M70 144 Q150 136, 230 144 T390 144" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <p class="text-xs sm:text-sm font-bold text-petrol mt-1 text-center">مقياس الاضطرابات النفسية الناتجة عن مواقف صادمة (وفق الصيغة التشخيصية DSM-IV)</p>
+                </div>
+
+                <!-- Verbatim Instructions Box -->
+                <div class="rounded-2xl bg-petrol-light/70 border border-petrol-border p-4 sm:p-5 mb-5">
+                    <div class="flex items-center gap-2 text-petrol font-extrabold text-sm mb-2">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>تعليمات المقياس</span>
+                    </div>
+                    <p class="text-sm text-slate-800 leading-relaxed font-bold">
+                        عزيزي/عزيزتي: الأسئلة التالية تتعلق بالخبرة الصادمة التي تعرضت لها خلال الفترة الماضية. كل سؤال يصف التغيرات التي حدثت في صحتك ومشاعرك خلال الفترة السابقة من فضلك أجب على كل الأسئلة (عن الأعراض في الأسبوع المنصرم). علماً بأن الإجابات تأخذ أحد الاحتمالات: 0 = أبداً، 1 = نادراً، 2 = أحياناً، 3 = غالباً، 4 = دائماً.
+                    </p>
+                </div>
+
+                <!-- 5 Response Options Visual Legend -->
+                <div class="mb-6">
+                    <div class="text-xs font-extrabold text-slate-500 mb-2">بدائل الاستجابة الخمسة:</div>
+                    <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
+                        <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                            <div class="text-sm font-black text-emerald-800">0</div>
+                            <div class="text-[11px] font-bold text-emerald-700">أبداً</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-sky-50 border border-sky-200/80">
+                            <div class="text-sm font-black text-sky-800">1</div>
+                            <div class="text-[11px] font-bold text-sky-700">نادراً</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/80">
+                            <div class="text-sm font-black text-amber-800">2</div>
+                            <div class="text-[11px] font-bold text-amber-700">أحياناً</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-orange-50 border border-orange-200/80">
+                            <div class="text-sm font-black text-orange-800">3</div>
+                            <div class="text-[11px] font-bold text-orange-700">غالباً</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-rose-50 border border-rose-200/80">
+                            <div class="text-sm font-black text-rose-800">4</div>
+                            <div class="text-[11px] font-bold text-rose-700">دائماً</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exact Form Respondent Fields -->
+                <div class="pt-5 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-base font-extrabold text-slate-900">بيانات المفحوص</h2>
+                        <span class="text-xs font-medium text-slate-400">وفق الاستمارة الرسمية</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="case-name" class="block text-xs font-bold text-slate-700 mb-1.5">الاسم</label>
+                            <input type="text" id="case-name" placeholder="أدخل اسم المفحوص أو رمزه" class="touch-btn w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-petrol focus:ring-4 focus:ring-petrol/10 outline-none font-medium text-slate-900">
+                        </div>
+
+                        <div>
+                            <label for="case-age" class="block text-xs font-bold text-slate-700 mb-1.5">العمر</label>
+                            <input type="text" id="case-age" placeholder="مثال: 28 سنة" class="touch-btn w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-petrol focus:ring-4 focus:ring-petrol/10 outline-none font-medium text-slate-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">الجنس</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="setGender('ذكر')" id="gender-male" class="touch-btn py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-bold text-slate-700 transition-all">ذكر</button>
+                                <button type="button" onclick="setGender('أنثى')" id="gender-female" class="touch-btn py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-bold text-slate-700 transition-all">أنثى</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="case-date" class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ التطبيق</label>
+                            <input type="date" id="case-date" class="touch-btn w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-petrol outline-none font-medium text-slate-900">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="case-address" class="block text-xs font-bold text-slate-700 mb-1.5">العنوان</label>
+                            <input type="text" id="case-address" placeholder="المدينة / المنطقة" class="touch-btn w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-petrol focus:ring-4 focus:ring-petrol/10 outline-none font-medium text-slate-900">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="mt-7 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button type="button" onclick="fillDemoCase()" class="touch-btn w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-petrol" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span>تعبئة تجريبية سريعة</span>
+                    </button>
+
+                    <button type="button" onclick="goToStep(2)" class="touch-btn w-full sm:w-auto px-9 py-3.5 rounded-xl bg-petrol hover:bg-petrol-dark text-white font-extrabold text-sm sm:text-base shadow-sm transition-all active:scale-[0.98]">
+                        بدء التقييم ←
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 2: تطبيق البنود الـ 17 الحرفية
+             ========================================== -->
+        <section id="step-2" class="hidden fade-step space-y-4 no-print">
+
+            <!-- Progress & View Mode Switcher -->
+            <div class="relative bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-800">
+                        <span id="q-counter-label">البند 1 من 17</span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-500 font-bold">المجاب: <strong id="answered-count-label" class="text-petrol">0</strong> / 17</span>
+                    </div>
+
+                    <button type="button" onclick="toggleIndexPopover()" class="touch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors">
+                        <svg class="w-4 h-4 text-petrol" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <span>فهرس البنود (1–17)</span>
+                    </button>
+                </div>
+
+                <!-- Animated Progress Bar -->
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div id="q-progress-bar" class="h-full bg-petrol rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+
+                <!-- Mode Switcher -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                        <button type="button" onclick="setViewMode('focus')" id="view-btn-focus" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">وضع التركيز (سؤال بسؤال)</button>
+                        <button type="button" onclick="setViewMode('list')" id="view-btn-list" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">وضع القائمة الكاملة (17 بنداً)</button>
+                    </div>
+
+                    <label id="auto-advance-wrap" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" id="auto-advance-cb" checked onchange="state.autoAdvance = this.checked" class="w-4 h-4 rounded accent-petrol">
+                        <span>انتقال تلقائي للسؤال التالي</span>
+                    </label>
+                </div>
+
+                <!-- Quick Index Popover (1–17) -->
+                <div id="index-popover" class="hidden absolute left-4 right-4 top-full mt-2 z-20 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 fade-step">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold text-slate-700">الانتقال السريع لأي بند (1 – 17)</span>
+                        <button type="button" onclick="toggleIndexPopover(false)" class="px-2 py-1 text-xs font-bold text-slate-500 hover:text-slate-900">إغلاق ✕</button>
+                    </div>
+                    <div id="index-popover-grid" class="grid grid-cols-6 sm:grid-cols-9 gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Question(s) Render Area -->
+            <div id="questions-render-area" class="space-y-4"></div>
+
+            <!-- Unanswered Reminder Banner -->
+            <div id="unanswered-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div id="unanswered-banner-text" class="text-xs sm:text-sm font-bold text-amber-900"></div>
+                <button type="button" onclick="jumpToFirstUnanswered()" class="touch-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors">
+                    الانتقال لأول بند ناقص
+                </button>
+            </div>
+
+            <!-- Bottom Navigation Row -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 flex items-center justify-between gap-2">
+                <button type="button" onclick="prevQuestion()" id="btn-prev-q" class="touch-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                    السابق
+                </button>
+
+                <div id="q-score-pill" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500">
+                    اختر من 0 إلى 4
+                </div>
+
+                <button type="button" onclick="nextQuestion()" id="btn-next-q" class="touch-btn px-6 py-2.5 rounded-xl text-sm font-extrabold bg-petrol hover:bg-petrol-dark text-white shadow-sm transition-all active:scale-[0.98]">
+                    التالي
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 3: التقرير النهائي الكبير والمشروح (Screen + A4 Print)
+             ========================================== -->
+        <section id="step-3" class="hidden fade-step space-y-5">
+
+            <!-- Top Controls Toolbar (Hidden on Print) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4 no-print">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="printReport()" class="touch-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-petrol hover:bg-petrol-dark text-white font-extrabold text-sm shadow-sm transition-all active:scale-[0.98]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>طباعة التقرير / حفظ PDF</span>
+                    </button>
+
+                    <button type="button" onclick="saveCurrentCase()" class="touch-btn px-4 py-3 rounded-xl bg-petrol-light hover:bg-sky-100 text-petrol border border-petrol-border font-bold text-sm transition-colors">
+                        حفظ الحالة
+                    </button>
+
+                    <button type="button" onclick="goToStep(2)" class="touch-btn px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-sm transition-colors">
+                        تعديل الإجابات
+                    </button>
+
+                    <button type="button" onclick="startNewCase()" class="touch-btn px-4 py-3 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 font-bold text-sm transition-colors">
+                        تقييم جديد
+                    </button>
+                </div>
+
+                <!-- Transparent Symptom Threshold Selector -->
+                <div class="pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    <div>
+                        <label for="threshold-select" class="block text-xs font-extrabold text-slate-700 mb-1.5">عتبة احتساب البند كـ «عرض متحقق» (لتطبيق المعيار التشخيصي):</label>
+                        <select id="threshold-select" onchange="onThresholdChange(this.value)" class="touch-btn w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 outline-none focus:border-petrol">
+                            <option value="2" selected>الدرجة ≥ 2 (أحياناً فأكثر — 2، 3، 4) — الافتراضي</option>
+                            <option value="3">الدرجة ≥ 3 (غالباً فأكثر — 3، 4)</option>
+                            <option value="1">الدرجة ≥ 1 (أي تكرار — 1، 2، 3، 4)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2 pt-1">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+                            <input type="checkbox" id="toggle-full-table" checked onchange="toggleReportSection('section-full-responses', this.checked)" class="w-4 h-4 rounded accent-petrol">
+                            <span>إظهار جدول الاستجابات الـ 17 التفصيلي في التقرير والطباعة</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+                            <input type="checkbox" id="toggle-psychometric" checked onchange="toggleReportSection('section-psychometric', this.checked)" class="w-4 h-4 rounded accent-petrol">
+                            <span>إظهار الملحق السيكومتري للمقياس (الثبات والمصداقية)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 THE FULL REPORT BODY (Visible on Screen & Print)
+                 ========================================== -->
+            <div id="full-report-document" class="space-y-5">
+
+                <!-- أ) ترويسة التقرير الرسمية وبطاقة بيانات المفحوص -->
+                <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                    <div class="text-center border-b-2 border-petrol pb-4 mb-5">
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900">التقرير التقييمي المفصّل — مقياس كرب ما بعد الصدمة لدافيدسون</h2>
+                        <div class="text-xs sm:text-sm font-bold text-petrol mt-1" dir="ltr">Davidson Trauma Scale — PTSD Scale according to DSM-IV</div>
+                    </div>
+
+                    <div id="report-respondent-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm bg-slate-50/80 rounded-xl p-4 border border-slate-200/80">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- ب) الملخص التنفيذي والنتيجة التشخيصية -->
+                <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                    <h3 class="text-base sm:text-lg font-black text-petrol mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-petrol inline-block"></span>
+                        <span>الملخص التنفيذي والنتيجة وفق المعايير التشخيصية (DSM-IV)</span>
+                    </h3>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-6 mb-5">
+                        <!-- Circular SVG Gauge for Total Score (0 to 68) -->
+                        <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 140 140">
+                                <circle cx="70" cy="70" r="58" fill="none" stroke="#EBF5F8" stroke-width="11"/>
+                                <circle id="total-gauge-arc" class="gauge-arc" cx="70" cy="70" r="58" fill="none" stroke="#1E5B70" stroke-width="11" stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="364.42"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="res-total-num" class="text-3xl font-black text-slate-900 leading-none">0</span>
+                                <span class="text-xs font-bold text-slate-400 mt-1">من 68</span>
+                                <span id="res-total-pct" class="text-[11px] font-extrabold text-petrol mt-0.5">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- 3 DSM-IV Criteria Cards -->
+                        <div class="flex-1 w-full space-y-2.5">
+                            <div id="overall-criteria-banner" class="p-3.5 rounded-xl border-2 text-sm font-extrabold">
+                                <!-- Rendered dynamically -->
+                            </div>
+                            <div id="criteria-checklist" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="executive-explanation" class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- ج) اللوحة البصرية المقارنة للأبعاد الثلاثة -->
+                <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                    <h3 class="text-base sm:text-lg font-black text-petrol mb-1 flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-petrol inline-block"></span>
+                        <span>المقارنة البصرية للأبعاد الثلاثة</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4 font-medium">عرض الدرجات الخام والنسب المئوية وعدد الأعراض المتحققة لكل مقياس فرعي</p>
+                    <div id="subscales-comparison-svg" class="w-full overflow-x-auto">
+                        <!-- SVG rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- د) التحليل التفصيلي والمشروح لكل بُعد على حدة (3 بطاقات كبيرة مع صور SVG) -->
+                <div id="detailed-dimensions-container" class="space-y-5">
+                    <!-- 3 rich cards rendered dynamically -->
+                </div>
+
+                <!-- هـ) خريطة أبرز الأعراض النشطة خلال الأسبوع المنصرم + رسم الـ 17 بنداً -->
+                <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-5">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-petrol mb-1 flex items-center gap-2">
+                            <span class="w-2 h-6 rounded-full bg-petrol inline-block"></span>
+                            <span>خريطة أبرز الأعراض النشطة خلال الأسبوع المنصرم</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 font-medium">تصنيف تلقائي لبنود المقياس السبعة عشر حسب معدل تكرارها</p>
+                    </div>
+
+                    <!-- 3 Symptom Frequency Groups -->
+                    <div id="symptom-groups-container" class="grid grid-cols-1 gap-3.5">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- 17-Item Full Horizontal SVG Bar Chart -->
+                    <div class="pt-4 border-t border-slate-100 print-avoid-break">
+                        <div class="text-xs sm:text-sm font-extrabold text-slate-800 mb-3">التوزيع البياني لجميع البنود الـ 17 (من 0 إلى 4):</div>
+                        <div id="all-items-chart-svg" class="w-full overflow-x-auto"></div>
+                    </div>
+                </div>
+
+                <!-- و) التفسير الإكلينيكي الموسّع والتوصيات الإرشادية (قابل للتعديل) -->
+                <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-petrol flex items-center gap-2">
+                                <span class="w-2 h-6 rounded-full bg-petrol inline-block"></span>
+                                <span>التفسير الإكلينيكي الموسّع والتوصيات الإرشادية</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5 no-print">مسودة مشروحة ومخصّصة حسب إجابات المفحوص — يمكنك تعديلها بحرية قبل الطباعة.</p>
+                        </div>
+                        <button type="button" onclick="regenerateClinicalNotes()" class="no-print touch-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-petrol-light hover:bg-sky-100 text-petrol border border-petrol-border transition-colors">
+                            إعادة توليد التفسير التلقائي
+                        </button>
+                    </div>
+
+                    <!-- Editable on Screen -->
+                    <textarea id="clinical-notes-textarea" rows="12" oninput="syncPrintNotes()" class="no-print w-full p-4 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-petrol focus:ring-4 focus:ring-petrol/10 outline-none leading-relaxed text-slate-800 font-medium"></textarea>
+
+                    <!-- Clean Formatted Text for Print -->
+                    <div id="clinical-notes-print-mirror" class="print-only whitespace-pre-wrap text-sm leading-relaxed text-slate-800 font-medium"></div>
+
+                    <!-- Professional Disclaimer -->
+                    <div class="mt-4 rounded-xl bg-amber-50/80 border border-amber-200 p-3.5 text-xs text-amber-950 font-bold leading-relaxed">
+                        تنويه مهني: تُعد نتائج هذا المقياس أداة تقييم وفحص مساعدة لقياس أعراض كرب ما بعد الصدمة خلال الأسبوع المنصرم، ولا تُغني بأي حال عن المقابلة الإكلينيكية الشاملة والتشخيص المتخصص من قِبل الطبيب النفسي أو الأخصائي الإكلينيكي.
+                    </div>
+                </div>
+
+                <!-- ز) جدول استجابات البنود الـ 17 الكامل -->
+                <div id="section-full-responses" class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                    <h3 class="text-base sm:text-lg font-black text-petrol mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-petrol inline-block"></span>
+                        <span>جدول استجابات البنود الـ 17 التفصيلي</span>
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-petrol-light text-petrol">
+                                    <th class="p-2 border border-slate-200 text-center w-10 font-extrabold">م</th>
+                                    <th class="p-2 border border-slate-200 text-right font-extrabold">نص البند (الخبرة الصادمة)</th>
+                                    <th class="p-2 border border-slate-200 text-center w-32 font-extrabold">البُعد</th>
+                                    <th class="p-2 border border-slate-200 text-center w-20 font-extrabold">الاستجابة</th>
+                                    <th class="p-2 border border-slate-200 text-center w-14 font-extrabold">الدرجة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-responses-tbody">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ح) الملحق السيكومتري للمقياس (كما ورد في الأوراق) -->
+                <div id="section-psychometric" class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-3">
+                    <h3 class="text-base sm:text-lg font-black text-petrol flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-petrol inline-block"></span>
+                        <span>الملحق السيكومتري للمقياس (الثبات والمصداقية)</span>
+                    </h3>
+                    <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5 font-medium">
+                        <div>
+                            <strong class="text-slate-900">1. الثبات — الاتساق الداخلي (Internal Consistency):</strong>
+                            <ul class="list-disc pr-5 mt-1 space-y-1">
+                                <li>في دراسة تناولت 241 مريضاً من ضحايا الاغتصاب، ودراسة لضحايا الإعصار أندرو، بلغ معامل ألفا كرونباخ <strong>0.99</strong>.</li>
+                                <li>في دراسة تناولت 215 سائق إسعاف مقارنةً مع موظفين في غزة، بلغ معامل ألفا كرونباخ <strong>0.78</strong>، والتجزئة النصفية <strong>0.61</strong>.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong class="text-slate-900">2. المصداقية الحالية (Concurrent Validity):</strong>
+                            <p class="mt-1">
+                                دُرست مصداقية المقياس بمقارنته بمقياس الاضطرابات النفسية الناتجة عن مواقف صادمة للإكلينيكيين على عينة مكونة من 120 شخصاً؛ حيث شُخّص 67 منهم كحالات كرب ما بعد الصدمة بمتوسط حسابي <strong>62 ± 38</strong>، بينما بلغ المتوسط الحسابي للأشخاص الذين لم تظهر عليهم أعراض كرب ما بعد الصدمة (62 شخصاً) <strong>15.5 ± 13.8</strong> (قيمة ت = <strong>9.37</strong>، بدلالة إحصائية <strong>0.0001</strong>).
+                            </p>
+                        </div>
+                        <div>
+                            <strong class="text-slate-900">3. ثبات إعادة التطبيق (Test-Retest):</strong>
+                            <p class="mt-1">
+                                أُعيد تطبيق المقياس بعد أسبوعين على عينات إكلينيكية متعددة المراكز وعينة من 20 سائق إسعاف، وبلغ معامل الارتباط <strong>0.86</strong> عند مستوى دلالة إحصائية <strong>0.001</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ط) خانة ملاحظات وتوقيع الفاحص / الأخصائي (فارغة للطباعة) -->
+                <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                    <h3 class="text-sm font-extrabold text-slate-900 mb-3">ملاحظات إضافية واعتماد الفاحص / الأخصائي</h3>
+                    <div class="h-14 border border-dashed border-slate-300 rounded-xl mb-6"></div>
+                    <div class="grid grid-cols-3 gap-4 text-center text-xs font-bold text-slate-700 pt-2">
+                        <div>
+                            <div class="mb-8">اسم الفاحص / الأخصائي</div>
+                            <div class="border-t border-slate-400 pt-1"></div>
+                        </div>
+                        <div>
+                            <div class="mb-8">التوقيع والختم</div>
+                            <div class="border-t border-slate-400 pt-1"></div>
+                        </div>
+                        <div>
+                            <div class="mb-8">التاريخ</div>
+                            <div class="border-t border-slate-400 pt-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer (Hidden on Print, Zero Personal Names) -->
+    <footer class="py-5 text-center text-xs text-slate-400 font-medium no-print">
+        مقياس كرب ما بعد الصدمة لدافيدسون (PTSD Scale according to DSM-IV)
+    </footer>
+
+    <!-- ==========================================
+         SAVED CASES SLIDE-OVER DRAWER
+         ========================================== -->
+    <div id="saved-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-[2px] no-print" onclick="closeSavedDrawer()">
+        <div class="absolute top-0 bottom-0 left-0 w-full max-w-sm bg-white shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">الحالات المحفوظة محلياً</h3>
+                <button type="button" onclick="closeSavedDrawer()" class="touch-btn w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
+            </div>
+            <div id="saved-cases-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- ==========================================
+         APPLICATION DATA, SVGs & SCORING LOGIC
+         ========================================== -->
+    <script>
+        // 1. Exact 17 Verbatim Items
+        const PTSD_ITEMS = [
+            { id: 1, text: 'هل تتخيل صور، وذكريات، وأفكار عن الخبرة الصادمة؟', dim: 'reexp' },
+            { id: 2, text: 'هل تحلم أحلام مزعجة تتعلق بالخبرة الصادمة؟', dim: 'reexp' },
+            { id: 3, text: 'هل تشعر بمشاعر فجائية أو خبرات بأن ما حدث لك سيحدث مرة أخرى؟', dim: 'reexp' },
+            { id: 4, text: 'هل تتضايق من الأشياء التي تذكرك بما تعرضت له من خبرة صادمة؟', dim: 'reexp' },
+            { id: 5, text: 'هل تتجنب الأفكار أو المشاعر التي تذكرك بالحدث الصادم؟', dim: 'avoid' },
+            { id: 6, text: 'هل تتجنب المواقف والأشياء التي تذكرك بالحدث الصادم؟', dim: 'avoid' },
+            { id: 7, text: 'هل تعاني من فقدان الذاكرة للأحداث الصادمة التي تعرضت لها (فقدان ذاكرة نفسي محدد)؟', dim: 'avoid' },
+            { id: 8, text: 'هل لديك صعوبة في التمتع بحياتك والنشاطات اليومية التي تعودت عليها؟', dim: 'avoid' },
+            { id: 9, text: 'هل تشعر بالعزلة وبأنك بعيد ولا تشعر بالحب تجاه الآخرين أو الانبساط؟', dim: 'avoid' },
+            { id: 10, text: 'هل فقدت الشعور بالحزن والحب (أنك متبلد الإحساس)؟', dim: 'avoid' },
+            { id: 11, text: 'هل تجد صعوبة في تخيل بقائك على قيد الحياة لفترة طويلة لتحقق أهدافك في العمل، والزواج، وإنجاب الأطفال؟', dim: 'avoid' },
+            { id: 12, text: 'هل لديك صعوبة في النوم أو البقاء نائماً؟', dim: 'arousal' },
+            { id: 13, text: 'هل تنتابك نوبات من التوتر والغضب؟', dim: 'arousal' },
+            { id: 14, text: 'هل تعاني من صعوبات في التركيز؟', dim: 'arousal' },
+            { id: 15, text: 'هل تشعر بأنك على حافة الانهيار (واصلة معاك على الآخر)، ومن السهل تشتيت انتباهك؟', dim: 'arousal' },
+            { id: 16, text: 'هل تستثار لأتفه الأسباب وتشعر دائماً بأنك متحفز ومتوقع الأسوأ؟', dim: 'arousal' },
+            { id: 17, text: 'هل الأشياء والأشخاص الذين يذكرونك بالخبرة الصادمة يجعلك تعاني من نوبة من ضيق التنفس، والرعشة، والعرق الغزير وسرعة في ضربات قلبك؟', dim: 'reexp' }
+        ];
+
+        // 2. Exact 3 Subscales & DSM-IV Criteria per Paper Sheet
+        const DIMENSIONS = [
+            {
+                key: 'reexp',
+                name: 'استعادة الخبرة الصادمة',
+                itemIds: [1, 2, 3, 4, 17],
+                maxScore: 20,
+                requiredSymptoms: 1,
+                reqText: 'عرض واحد على الأقل (≥ 1)',
+                color: '#0E7490',
+                softBg: '#ECFEFF',
+                borderCol: '#A5F3FC',
+                whatItMeasures: 'يقيس هذا البُعد مدى عودة الذكريات أو الصور أو الأحلام المزعجة المرتبطة بالحدث الصادم، إضافةً إلى الشعور المفاجئ بتكرار الحدث أو الضيق النفسي والاستجابات الجسدية (كضيق التنفس وسرعة ضربات القلب) عند التعرّض لمثيرات تذكّر بالصدمة.'
+            },
+            {
+                key: 'avoid',
+                name: 'تجنب الخبرة الصادمة',
+                itemIds: [5, 6, 7, 8, 9, 10, 11],
+                maxScore: 28,
+                requiredSymptoms: 3,
+                reqText: '3 أعراض على الأقل (≥ 3)',
+                color: '#4F46E5',
+                softBg: '#EEF2FF',
+                borderCol: '#C7D2FE',
+                whatItMeasures: 'يقيس هذا البُعد محاولات الابتعاد عن الأفكار والمشاعر والمواقف التي تذكّر بالصدمة، إلى جانب أعراض التبلد الانفعالي مثل فقدان المتعة بالأنشطة اليومية، الشعور بالعزلة والانفصال عن الآخرين، وصعوبة تصور المستقبل.'
+            },
+            {
+                key: 'arousal',
+                name: 'الاستثارة',
+                itemIds: [12, 13, 14, 15, 16],
+                maxScore: 20,
+                requiredSymptoms: 1,
+                reqText: 'عرض واحد على الأقل (≥ 1)',
+                color: '#D97706',
+                softBg: '#FFFBEB',
+                borderCol: '#FDE68A',
+                whatItMeasures: 'يقيس هذا البُعد حالة التأهّب العصبي واليقظة المفرطة، والتي تظهر في صورة اضطرابات النوم، نوبات التوتر والغضب، صعوبات التركيز، القابلية السريعة للتشتّت والاستثارة، والشعور المستمر بالتحفّز وتوقّع الأسوأ.'
+            }
+        ];
+
+        const OPTIONS = [
+            { val: 0, label: 'أبداً', color: '#10B981', soft: '#ECFDF5' },
+            { val: 1, label: 'نادراً', color: '#0EA5E9', soft: '#F0F9FF' },
+            { val: 2, label: 'أحياناً', color: '#F59E0B', soft: '#FFFBEB' },
+            { val: 3, label: 'غالباً', color: '#F97316', soft: '#FFF7ED' },
+            { val: 4, label: 'دائماً', color: '#E11D48', soft: '#FFF1F2' }
+        ];
+
+        // 3. Calm Expressive SVG Illustrations for Each Dimension
+        function getDimensionSVG(dimKey, compact = false) {
+            const cls = compact ? 'w-full max-w-[260px] h-[96px]' : 'w-full max-w-[220px] h-[110px]';
+            if (dimKey === 'reexp') {
+                // Memory circles & overlapping mental waves with gentle light
+                return `
+                    <svg viewBox="0 0 240 110" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="120" cy="55" r="44" fill="#ECFEFF" class="svg-breathe"/>
+                        <circle cx="120" cy="55" r="30" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55"/>
+                        <circle cx="120" cy="55" r="18" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.2"/>
+                        <circle cx="120" cy="55" r="6" fill="#0E7490"/>
+                        <path d="M26 55 Q60 32, 92 55 T158 55 T214 55" fill="none" stroke="#0E7490" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+                        <circle cx="58" cy="36" r="5" fill="#A5F3FC"/>
+                        <circle cx="182" cy="74" r="6" fill="#A5F3FC"/>
+                    </svg>`;
+            }
+            if (dimKey === 'avoid') {
+                // Winding path, closed door & calm protective shield
+                return `
+                    <svg viewBox="0 0 240 110" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 88 Q72 88, 92 60 T152 44" fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-dasharray="5 4" opacity="0.55"/>
+                        <!-- Closed Door -->
+                        <g transform="translate(154, 22)">
+                            <rect x="0" y="0" width="44" height="66" rx="8" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.2"/>
+                            <circle cx="34" cy="34" r="3.5" fill="#4F46E5"/>
+                        </g>
+                        <!-- Calm Protective Shield -->
+                        <g transform="translate(52, 24)" class="svg-float">
+                            <path d="M22 4 L40 11 V28 C40 41, 32 50, 22 56 C12 50, 4 41, 4 28 V11 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.2"/>
+                            <path d="M15 29 L20 34 L30 23" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`;
+            }
+            // Arousal: Pulse waves & alertness transitioning toward calm breathing
+            return `
+                <svg viewBox="0 0 240 110" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="18" y="18" width="204" height="74" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+                    <path d="M28 56 L62 56 L72 34 L84 76 L96 42 L108 66 L120 56 Q146 44, 172 56 T212 56" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="192" cy="36" r="9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" class="svg-breathe"/>
+                </svg>`;
+        }
+
+        // 4. Application State
+        const STORAGE_KEY = 'davidson_ptsd_cases_v1';
+        const state = {
+            step: 1,
+            viewMode: 'focus', // 'focus' | 'list'
+            currentIndex: 0, // 0..16
+            autoAdvance: true,
+            threshold: 2, // default >= 2
+            gender: '',
+            scores: {}, // { 1: 0..4, ..., 17: 0..4 }
+            manualNotes: false
+        };
+
+        // 5. Init
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            setViewMode('focus');
+            updateSavedCount();
+            goToStep(1);
+        });
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const palette = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-600 text-white',
+                info: 'bg-slate-900 text-white'
+            };
+            el.className = `toast-pop px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold ${palette[type] || palette.info}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 2600);
+        }
+
+        function setGender(g) {
+            state.gender = g;
+            document.getElementById('gender-male').className = g === 'ذكر'
+                ? 'touch-btn py-2.5 rounded-xl border-2 border-petrol bg-petrol-light text-sm font-extrabold text-petrol transition-all'
+                : 'touch-btn py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-bold text-slate-700 transition-all';
+            document.getElementById('gender-female').className = g === 'أنثى'
+                ? 'touch-btn py-2.5 rounded-xl border-2 border-petrol bg-petrol-light text-sm font-extrabold text-petrol transition-all'
+                : 'touch-btn py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-bold text-slate-700 transition-all';
+        }
+
+        // 6. Stepper Navigation
+        function goToStep(stepNum) {
+            if (stepNum === 3) {
+                const missing = getUnansweredItems();
+                if (missing.length > 0) {
+                    goToStep(2);
+                    showUnansweredBanner(missing);
+                    return;
+                }
+            }
+
+            state.step = stepNum;
+            toggleIndexPopover(false);
+
+            [1, 2, 3].forEach(n => {
+                const sec = document.getElementById(`step-${n}`);
+                const btn = document.getElementById(`stepper-${n}`);
+                const num = btn.querySelector('.step-num');
+                if (n === stepNum) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'touch-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-petrol-light text-petrol border border-petrol-border transition-all';
+                    num.className = 'step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 bg-petrol text-white';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'touch-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-slate-50 transition-all';
+                    num.className = 'step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 bg-slate-200 text-slate-600';
+                }
+            });
+
+            if (stepNum === 2) renderStep2();
+            if (stepNum === 3) renderReport();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getUnansweredItems() {
+            return PTSD_ITEMS.filter(i => state.scores[i.id] === undefined);
+        }
+
+        function showUnansweredBanner(missing) {
+            const banner = document.getElementById('unanswered-banner');
+            document.getElementById('unanswered-banner-text').textContent =
+                `يرجى الإجابة على جميع البنود قبل عرض التقرير النهائي (متبقي ${missing.length} بند، أولها البند رقم ${missing[0].id}).`;
+            banner.classList.remove('hidden');
+        }
+
+        function jumpToFirstUnanswered() {
+            const missing = getUnansweredItems();
+            if (!missing.length) return;
+            state.currentIndex = missing[0].id - 1;
+            document.getElementById('unanswered-banner').classList.add('hidden');
+            renderStep2();
+            if (state.viewMode === 'list') {
+                const el = document.getElementById(`list-item-${missing[0].id}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 7. Step 2: Focus & List Modes
+        function setViewMode(vm) {
+            state.viewMode = vm;
+            document.getElementById('view-btn-focus').className = vm === 'focus'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-petrol text-white shadow-sm transition-all'
+                : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+            document.getElementById('view-btn-list').className = vm === 'list'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-petrol text-white shadow-sm transition-all'
+                : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+            document.getElementById('auto-advance-wrap').style.display = vm === 'focus' ? 'inline-flex' : 'none';
+            if (state.step === 2) renderStep2();
+        }
+
+        function toggleIndexPopover(forceState) {
+            const pop = document.getElementById('index-popover');
+            const show = typeof forceState === 'boolean' ? forceState : pop.classList.contains('hidden');
+            if (show) {
+                document.getElementById('index-popover-grid').innerHTML = PTSD_ITEMS.map((item, idx) => {
+                    const answered = state.scores[item.id] !== undefined;
+                    const isCur = state.viewMode === 'focus' && idx === state.currentIndex;
+                    return `
+                        <button type="button" onclick="jumpToItem(${idx})" class="h-10 rounded-xl border text-xs font-extrabold flex items-center justify-center transition-all ${
+                            isCur
+                                ? 'border-petrol bg-petrol text-white'
+                                : answered
+                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        }">${item.id}</button>
+                    `;
+                }).join('');
+                pop.classList.remove('hidden');
+            } else {
+                pop.classList.add('hidden');
+            }
+        }
+
+        function jumpToItem(idx) {
+            state.currentIndex = idx;
+            toggleIndexPopover(false);
+            renderStep2();
+            if (state.viewMode === 'list') {
+                const el = document.getElementById(`list-item-${idx + 1}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderStep2() {
+            const answeredCount = Object.keys(state.scores).length;
+            document.getElementById('answered-count-label').textContent = answeredCount;
+            document.getElementById('q-progress-bar').style.width = `${(answeredCount / 17) * 100}%`;
+            if (answeredCount === 17) document.getElementById('unanswered-banner').classList.add('hidden');
+
+            const area = document.getElementById('questions-render-area');
+
+            if (state.viewMode === 'focus') {
+                const item = PTSD_ITEMS[state.currentIndex];
+                const dimObj = DIMENSIONS.find(d => d.key === item.dim);
+                const selected = state.scores[item.id];
+
+                document.getElementById('q-counter-label').textContent = `البند ${item.id} من 17`;
+
+                area.innerHTML = `
+                    <div class="q-slide bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+                        <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 p-2.5 mb-5 flex flex-col items-center">
+                            ${getDimensionSVG(dimObj.key, true)}
+                            <span class="text-[11px] font-extrabold px-3 py-0.5 rounded-full mt-1" style="background:${dimObj.softBg}; color:${dimObj.color};">
+                                بُعد: ${dimObj.name}
+                            </span>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="text-xs font-bold text-slate-400 mb-1">السؤال رقم ${item.id} (خلال الأسبوع المنصرم)</div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">${item.text}</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                            ${OPTIONS.map(opt => {
+                                const isSel = selected === opt.val;
+                                return `
+                                    <button type="button" onclick="selectScore(${item.id}, ${opt.val})" class="option-btn touch-btn px-3 py-3 rounded-xl border-2 flex sm:flex-col items-center justify-between sm:justify-center gap-1.5 ${
+                                        isSel
+                                            ? 'border-petrol bg-petrol-light shadow-sm'
+                                            : 'border-slate-200/90 bg-white hover:border-petrol/50 hover:bg-slate-50'
+                                    }">
+                                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black ${
+                                            isSel ? 'bg-petrol text-white' : 'bg-slate-100 text-slate-700'
+                                        }">${opt.val}</span>
+                                        <span class="text-xs sm:text-sm font-extrabold ${isSel ? 'text-petrol' : 'text-slate-800'}">${opt.label}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('btn-prev-q').disabled = state.currentIndex === 0;
+                const pill = document.getElementById('q-score-pill');
+                if (selected !== undefined) {
+                    const o = OPTIONS.find(x => x.val === selected);
+                    pill.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-petrol-light text-petrol border border-petrol-border';
+                    pill.textContent = `${selected} = ${o.label}`;
+                } else {
+                    pill.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500';
+                    pill.textContent = 'اختر من 0 إلى 4';
+                }
+                document.getElementById('btn-next-q').textContent = (state.currentIndex === 16 || answeredCount === 17)
+                    ? 'عرض التقرير النهائي'
+                    : 'التالي';
+            } else {
+                // Full 17-item list view
+                document.getElementById('q-counter-label').textContent = 'وضع القائمة الكاملة (17 بنداً)';
+                area.innerHTML = PTSD_ITEMS.map(item => {
+                    const selected = state.scores[item.id];
+                    const answered = selected !== undefined;
+                    return `
+                        <div id="list-item-${item.id}" class="rounded-2xl border p-4 transition-all ${answered ? 'bg-petrol-light/35 border-petrol-border' : 'bg-white border-slate-200/80'}">
+                            <div class="flex items-start gap-2.5 mb-3">
+                                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${answered ? 'bg-petrol text-white' : 'bg-slate-100 text-slate-600'}">${item.id}</span>
+                                <p class="text-sm font-bold text-slate-900 leading-relaxed pt-0.5">${item.text}</p>
+                            </div>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                ${OPTIONS.map(opt => {
+                                    const isSel = selected === opt.val;
+                                    return `
+                                        <button type="button" onclick="selectScore(${item.id}, ${opt.val})" class="option-btn touch-btn rounded-xl border text-[11px] sm:text-xs font-bold py-2 px-1 flex flex-col items-center justify-center gap-0.5 ${
+                                            isSel ? 'bg-petrol text-white border-petrol shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-petrol/50'
+                                        }">
+                                            <span class="font-black">${opt.val}</span>
+                                            <span>${opt.label}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('btn-prev-q').disabled = true;
+                document.getElementById('q-score-pill').textContent = `المجاب: ${answeredCount} / 17`;
+                document.getElementById('btn-next-q').textContent = 'عرض التقرير النهائي';
+            }
+        }
+
+        function selectScore(itemId, value) {
+            state.scores[itemId] = value;
+            state.manualNotes = false;
+
+            if (state.viewMode === 'focus' && state.autoAdvance && state.currentIndex < 16) {
+                renderStep2();
+                setTimeout(() => {
+                    if (state.step === 2 && state.viewMode === 'focus' && state.currentIndex < 16) {
+                        state.currentIndex++;
+                        renderStep2();
+                    }
+                }, 200);
+            } else {
+                renderStep2();
+            }
+        }
+
+        function prevQuestion() {
+            if (state.viewMode === 'focus' && state.currentIndex > 0) {
+                state.currentIndex--;
+                renderStep2();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            const answeredCount = Object.keys(state.scores).length;
+            if (state.viewMode === 'focus' && state.currentIndex < 16 && answeredCount < 17) {
+                state.currentIndex++;
+                renderStep2();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const missing = getUnansweredItems();
+                if (missing.length > 0) {
+                    showUnansweredBanner(missing);
+                } else {
+                    goToStep(3);
+                }
+            }
+        }
+
+        // 8. Exact Scoring Engine (Strict to Paper Sheet)
+        function computeResults() {
+            const thresh = Number(state.threshold);
+            const dimResults = DIMENSIONS.map(dim => {
+                const items = dim.itemIds.map(id => {
+                    const item = PTSD_ITEMS[id - 1];
+                    const score = Number(state.scores[id]) || 0;
+                    const opt = OPTIONS[score];
+                    return { ...item, score, label: opt.label, isSymptom: score >= thresh };
+                });
+                const raw = items.reduce((s, i) => s + i.score, 0);
+                const pct = Math.round((raw / dim.maxScore) * 100);
+                const symptomCount = items.filter(i => i.isSymptom).length;
+                const met = symptomCount >= dim.requiredSymptoms;
+                return { ...dim, items, raw, pct, symptomCount, met };
+            });
+
+            const totalRaw = dimResults.reduce((s, d) => s + d.raw, 0);
+            const totalPct = Math.round((totalRaw / 68) * 100);
+            const metCount = dimResults.filter(d => d.met).length;
+            const allCriteriaMet = metCount === 3;
+
+            return { dimResults, totalRaw, totalPct, metCount, allCriteriaMet, thresh };
+        }
+
+        function getCaseInfo() {
+            return {
+                name: document.getElementById('case-name').value.trim() || 'غير محدد',
+                age: document.getElementById('case-age').value.trim() || 'غير محدد',
+                gender: state.gender || 'غير محدد',
+                address: document.getElementById('case-address').value.trim() || 'غير محدد',
+                date: document.getElementById('case-date').value || new Date().toISOString().split('T')[0]
+            };
+        }
+
+        function onThresholdChange(val) {
+            state.threshold = Number(val);
+            state.manualNotes = false;
+            renderReport();
+        }
+
+        function toggleReportSection(id, show) {
+            const el = document.getElementById(id);
+            if (show) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+        }
+
+        // 9. SVG Charts
+        function buildSubscalesComparisonSVG(dimResults) {
+            const rows = dimResults.map((d, idx) => {
+                const y = idx * 54 + 14;
+                const barMax = 280;
+                const barW = (d.pct / 100) * barMax;
+                return `
+                    <g transform="translate(0, ${y})">
+                        <text x="580" y="14" text-anchor="end" font-size="12" font-weight="800" fill="#1E293B">${d.name}</text>
+                        <text x="580" y="30" text-anchor="end" font-size="10" font-weight="700" fill="#64748B">الأعراض المتحققة: ${d.symptomCount} من ${d.itemIds.length} (الشرط: ≥ ${d.requiredSymptoms})</text>
+                        <rect x="90" y="12" width="${barMax}" height="16" rx="8" fill="#F1F5F9"/>
+                        <rect x="${90 + (barMax - barW)}" y="12" width="${barW}" height="16" rx="8" fill="${d.color}"/>
+                        <text x="80" y="24" text-anchor="end" font-size="12" font-weight="900" fill="${d.color}">${d.raw}/${d.maxScore} (${d.pct}%)</text>
+                    </g>
+                `;
+            }).join('');
+
+            return `<svg viewBox="0 0 590 180" class="w-full min-w-[460px] h-auto" xmlns="http://www.w3.org/2000/svg">${rows}</svg>`;
+        }
+
+        function buildAll17ItemsChartSVG() {
+            const rowH = 24;
+            const totalH = 17 * rowH + 14;
+            const maxBarW = 240;
+
+            const rows = PTSD_ITEMS.map((item, idx) => {
+                const y = idx * rowH + 8;
+                const sc = Number(state.scores[item.id]) || 0;
+                const opt = OPTIONS[sc];
+                const barW = (sc / 4) * maxBarW;
+                const shortTxt = item.text.length > 48 ? item.text.slice(0, 48) + '…' : item.text;
+                return `
+                    <g transform="translate(0, ${y})">
+                        <text x="585" y="13" text-anchor="end" font-size="10.2" font-weight="700" fill="#334155">${item.id}. ${escapeHtml(shortTxt)}</text>
+                        <rect x="65" y="4" width="${maxBarW}" height="10" rx="5" fill="#F1F5F9"/>
+                        <rect x="${65 + (maxBarW - barW)}" y="4" width="${barW}" height="10" rx="5" fill="${opt.color}"/>
+                        <text x="55" y="13" text-anchor="end" font-size="10.5" font-weight="900" fill="${opt.color}">${sc}/4</text>
+                    </g>
+                `;
+            }).join('');
+
+            return `<svg viewBox="0 0 595 ${totalH}" class="w-full min-w-[480px] h-auto" xmlns="http://www.w3.org/2000/svg">${rows}</svg>`;
+        }
+
+        // 10. Step 3: Render Full Detailed Report
+        function renderReport() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            const threshLabel = res.thresh === 2 ? 'الدرجة ≥ 2 (أحياناً فأكثر)' : res.thresh === 3 ? 'الدرجة ≥ 3 (غالباً فأكثر)' : 'الدرجة ≥ 1 (أي تكرار)';
+
+            // أ) Respondent Grid
+            document.getElementById('report-respondent-grid').innerHTML = `
+                <div><span class="text-slate-400 font-bold">الاسم:</span> <strong class="text-slate-900">${escapeHtml(info.name)}</strong></div>
+                <div><span class="text-slate-400 font-bold">العمر:</span> <strong class="text-slate-900">${escapeHtml(info.age)}</strong></div>
+                <div><span class="text-slate-400 font-bold">الجنس:</span> <strong class="text-slate-900">${escapeHtml(info.gender)}</strong></div>
+                <div><span class="text-slate-400 font-bold">العنوان:</span> <strong class="text-slate-900">${escapeHtml(info.address)}</strong></div>
+                <div><span class="text-slate-400 font-bold">تاريخ التطبيق:</span> <strong class="text-slate-900">${escapeHtml(info.date)}</strong></div>
+                <div><span class="text-slate-400 font-bold">الإطار الزمني:</span> <strong class="text-petrol">الأسبوع المنصرم</strong></div>
+            `;
+
+            // ب) Executive Summary & Criteria
+            const arc = document.getElementById('total-gauge-arc');
+            const circ = 2 * Math.PI * 58;
+            arc.style.stroke = res.allCriteriaMet ? '#E11D48' : res.metCount > 0 ? '#D97706' : '#10B981';
+            setTimeout(() => {
+                arc.style.strokeDashoffset = circ * (1 - res.totalRaw / 68);
+            }, 60);
+
+            document.getElementById('res-total-num').textContent = res.totalRaw;
+            document.getElementById('res-total-pct').textContent = `${res.totalPct}%`;
+
+            const banner = document.getElementById('overall-criteria-banner');
+            if (res.allCriteriaMet) {
+                banner.className = 'p-3.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-900 text-sm font-extrabold';
+                banner.textContent = 'النتيجة وفق معيار المقياس: استوفى المفحوص الشروط التشخيصية الثلاثة لكرب ما بعد الصدمة (1 استعادة + 3 تجنب + 1 استثارة).';
+            } else if (res.metCount > 0) {
+                banner.className = 'p-3.5 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-900 text-sm font-extrabold';
+                banner.textContent = `النتيجة وفق معيار المقياس: استوفى المفحوص (${res.metCount} من أصل 3) من الشروط التشخيصية لكرب ما بعد الصدمة (استيفاء جزئي).`;
+            } else {
+                banner.className = 'p-3.5 rounded-xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-extrabold';
+                banner.textContent = 'النتيجة وفق معيار المقياس: لم يستوفِ المفحوص الشروط التشخيصية الثلاثة لكرب ما بعد الصدمة وفق العتبة المختارة.';
+            }
+
+            document.getElementById('criteria-checklist').innerHTML = res.dimResults.map(d => `
+                <div class="p-2.5 rounded-xl border text-center ${d.met ? 'bg-rose-50/70 border-rose-200 text-rose-900' : 'bg-emerald-50/70 border-emerald-200 text-emerald-900'}">
+                    <div class="text-[11px] font-extrabold">${d.name}</div>
+                    <div class="text-sm font-black mt-0.5">${d.symptomCount} / ${d.requiredSymptoms}+ ${d.met ? '✓ متحقق' : '✕ غير متحقق'}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('executive-explanation').innerHTML = `
+                بلغت الدرجة الكلية للمفحوص في البنود السبعة عشر <strong>(${res.totalRaw} من 68 نقطة)</strong> بنسبة <strong>(${res.totalPct}%)</strong> خلال الأسبوع المنصرم.
+                وعند تطبيق معيار تشخيص كرب ما بعد الصدمة المعتمد في المقياس (باستخدام عتبة احتساب العرض: <strong>${threshLabel}</strong>)، تبيّن تحقق <strong>(${res.dimResults[0].symptomCount})</strong> أعراض في بُعد استعادة الخبرة الصادمة (المطلوب ≥ 1)، و<strong>(${res.dimResults[1].symptomCount})</strong> أعراض في بُعد التجنب (المطلوب ≥ 3)، و<strong>(${res.dimResults[2].symptomCount})</strong> أعراض في بُعد الاستثارة (المطلوب ≥ 1).
+            `;
+
+            // ج) Subscales Comparison SVG
+            document.getElementById('subscales-comparison-svg').innerHTML = buildSubscalesComparisonSVG(res.dimResults);
+
+            // د) Detailed 3 Subscale Cards
+            document.getElementById('detailed-dimensions-container').innerHTML = res.dimResults.map((d, idx) => {
+                const topItems = d.items.filter(i => i.score >= res.thresh).sort((a, b) => b.score - a.score);
+                const dynamicReading = topItems.length > 0
+                    ? `سجّل المفحوص في هذا البُعد درجة خام قدرها <strong>(${d.raw} من ${d.maxScore})</strong> بنسبة <strong>(${d.pct}%)</strong>، وتحقق لديه <strong>(${d.symptomCount})</strong> أعراض وفق العتبة المختارة، وهو ما يعني أن شرط هذا البُعد <strong>(${d.met ? 'متحقق' : 'غير متحقق'})</strong>. وتتمثل أبرز الأعراض الظاهرة لديه في: ${topItems.slice(0, 3).map(t => `«${t.text}» (${t.label})`).join('، ')}.`
+                    : `سجّل المفحوص في هذا البُعد درجة خام قدرها <strong>(${d.raw} من ${d.maxScore})</strong> بنسبة <strong>(${d.pct}%)</strong>، ولم يتحقق أي عرض وفق العتبة المختارة، مما يشير إلى استقرار نسبي في هذا الجانب خلال الأسبوع المنصرم.`;
+
+                return `
+                    <div class="report-card bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-center gap-5 pb-4 border-b border-slate-100">
+                            <div class="rounded-2xl p-2 border shrink-0 flex items-center justify-center" style="background:${d.softBg}; border-color:${d.borderCol};">
+                                ${getDimensionSVG(d.key, false)}
+                            </div>
+                            <div class="flex-1 w-full text-center sm:text-right">
+                                <div class="text-xs font-extrabold" style="color:${d.color};">المقياس الفرعي ${idx + 1}</div>
+                                <h4 class="text-lg font-black text-slate-900 mt-0.5">${d.name}</h4>
+                                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-2.5 text-xs font-extrabold">
+                                    <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800">الدرجة: ${d.raw} / ${d.maxScore} (${d.pct}%)</span>
+                                    <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800">الأعراض: ${d.symptomCount} (الشرط: ${d.reqText})</span>
+                                    <span class="px-3 py-1 rounded-lg border ${d.met ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}">${d.met ? '✓ الشرط متحقق' : '✕ الشرط غير متحقق'}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                            <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3.5">
+                                <div class="font-extrabold text-slate-900 mb-1">ماذا يقيس هذا البُعد؟</div>
+                                <p class="text-slate-600 leading-relaxed font-medium">${d.whatItMeasures}</p>
+                            </div>
+                            <div class="rounded-xl border p-3.5" style="background:${d.softBg}; border-color:${d.borderCol};">
+                                <div class="font-extrabold mb-1" style="color:${d.color};">قراءة مفصلة لحالة المفحوص في هذا البُعد:</div>
+                                <p class="text-slate-800 leading-relaxed font-medium">${dynamicReading}</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Table of Items in this Dimension -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700">
+                                        <th class="p-2 border border-slate-200 w-10 text-center font-extrabold">م</th>
+                                        <th class="p-2 border border-slate-200 text-right font-extrabold">البند</th>
+                                        <th class="p-2 border border-slate-200 w-24 text-center font-extrabold">الاستجابة</th>
+                                        <th class="p-2 border border-slate-200 w-14 text-center font-extrabold">الدرجة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${d.items.map(it => `
+                                        <tr class="${it.isSymptom ? 'bg-rose-50/40' : 'bg-white'}">
+                                            <td class="p-2 border border-slate-200 text-center font-extrabold">${it.id}</td>
+                                            <td class="p-2 border border-slate-200 font-medium text-slate-800">${escapeHtml(it.text)}</td>
+                                            <td class="p-2 border border-slate-200 text-center font-bold">${it.label}</td>
+                                            <td class="p-2 border border-slate-200 text-center font-black" style="color:${OPTIONS[it.score].color};">${it.score}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // هـ) Active Symptoms Map (3 Frequency Groups + 17-item Chart)
+            const highFreq = PTSD_ITEMS.filter(i => state.scores[i.id] >= 3);
+            const medFreq = PTSD_ITEMS.filter(i => state.scores[i.id] === 2);
+            const lowFreq = PTSD_ITEMS.filter(i => state.scores[i.id] <= 1);
+
+            document.getElementById('symptom-groups-container').innerHTML = `
+                <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-rose-900">أعراض دائمة أو غالبة (الدرجة 4 و 3) — الأولوية القصوى في المتابعة</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-black bg-rose-100 text-rose-800">${highFreq.length} بند</span>
+                    </div>
+                    ${highFreq.length ? `<ul class="space-y-1 text-xs text-slate-800 font-medium">${highFreq.map(i => `<li><strong class="text-rose-700">${i.id}.</strong> ${i.text} <strong>(${OPTIONS[state.scores[i.id]].label} - ${state.scores[i.id]})</strong></li>`).join('')}</ul>` : '<p class="text-xs text-slate-500">لا توجد أعراض مسجّلة بدرجة (غالباً أو دائماً).</p>'}
+                </div>
+
+                <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-amber-900">أعراض متوسطة التكرار (الدرجة 2 — أحياناً)</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-black bg-amber-100 text-amber-800">${medFreq.length} بند</span>
+                    </div>
+                    ${medFreq.length ? `<ul class="space-y-1 text-xs text-slate-800 font-medium">${medFreq.map(i => `<li><strong class="text-amber-700">${i.id}.</strong> ${i.text}</li>`).join('')}</ul>` : '<p class="text-xs text-slate-500">لا توجد أعراض مسجّلة بدرجة (أحياناً).</p>'}
+                </div>
+
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-emerald-900">أعراض نادرة أو غير موجودة (الدرجة 1 و 0) — جوانب مستقرة نسبياً</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800">${lowFreq.length} بند</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-medium">${lowFreq.length ? `تضم البنود رقم: (${lowFreq.map(i => i.id).join('، ')})، وهي جوانب لم تُسجّل تكراراً ملحوظاً خلال الأسبوع المنصرم.` : 'لم تُسجّل أي بنود في هذا النطاق.'}</p>
+                </div>
+            `;
+
+            document.getElementById('all-items-chart-svg').innerHTML = buildAll17ItemsChartSVG();
+
+            // و) Auto Clinical Notes
+            const textarea = document.getElementById('clinical-notes-textarea');
+            if (!state.manualNotes || !textarea.value.trim()) {
+                textarea.value = generateClinicalNotes(info, res);
+            }
+            syncPrintNotes();
+
+            // ز) Full 17-Item Table
+            document.getElementById('full-responses-tbody').innerHTML = PTSD_ITEMS.map(item => {
+                const sc = Number(state.scores[item.id]) || 0;
+                const opt = OPTIONS[sc];
+                const dimName = DIMENSIONS.find(d => d.key === item.dim).name;
+                return `
+                    <tr>
+                        <td class="p-2 border border-slate-200 text-center font-extrabold">${item.id}</td>
+                        <td class="p-2 border border-slate-200 font-medium text-slate-800">${escapeHtml(item.text)}</td>
+                        <td class="p-2 border border-slate-200 text-center text-slate-600 font-bold">${dimName}</td>
+                        <td class="p-2 border border-slate-200 text-center font-bold">${opt.label}</td>
+                        <td class="p-2 border border-slate-200 text-center font-black" style="color:${opt.color};">${sc}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function syncPrintNotes() {
+            const val = document.getElementById('clinical-notes-textarea').value;
+            document.getElementById('clinical-notes-print-mirror').textContent = val;
+        }
+
+        function generateClinicalNotes(info, res) {
+            const d1 = res.dimResults[0], d2 = res.dimResults[1], d3 = res.dimResults[2];
+            const lines = [];
+            lines.push(`التفسير الإكلينيكي للنتائج:`);
+            lines.push(`بتطبيق مقياس كرب ما بعد الصدمة لدافيدسون (DSM-IV) على المفحوص (${info.name}) بتاريخ (${info.date}) لتقييم الأعراض خلال الأسبوع المنصرم، بلغت الدرجة الكلية (${res.totalRaw} من 68) بنسبة (${res.totalPct}%).`);
+            if (res.allCriteriaMet) {
+                lines.push(`استوفى المفحوص الشروط التشخيصية الثلاثة الواردة في المقياس (تحقق ${d1.symptomCount} أعراض في استعادة الخبرة الصادمة، و${d2.symptomCount} أعراض في التجنب، و${d3.symptomCount} أعراض في الاستثارة)، مما يشير إلى وجود مؤشرات دالة تستدعي تقييماً إكلينيكياً متخصصاً.`);
+            } else if (res.metCount > 0) {
+                lines.push(`استوفى المفحوص (${res.metCount} من أصل 3) من الشروط التشخيصية، وهو ما يعكس وجود أعراض جزئية مرتبطة بالخبرة الصادمة تستحق المتابعة الإكلينيكية والوقاية من تفاقمها.`);
+            } else {
+                lines.push(`لم يستوفِ المفحوص الشروط التشخيصية الثلاثة لكرب ما بعد الصدمة وفق العتبة المختارة، مما يشير إلى انخفاض مؤشرات الأعراض خلال الأسبوع المنصرم.`);
+            }
+
+            lines.push('');
+            lines.push(`التوصيات الإرشادية والعملية المقترحة:`);
+            let n = 1;
+            if (res.allCriteriaMet || res.metCount > 0) {
+                lines.push(`${n++}. إجراء مقابلة إكلينيكية تشخيصية شاملة مع طبيب نفسي أو أخصائي نفسي إكلينيكي لتأكيد التشخيص وتقييم مدى التأثير الوظيفي ومدة استمرار الأعراض.`);
+                if (d1.met) {
+                    lines.push(`${n++}. للتعامل مع أعراض استعادة الخبرة الصادمة: يُوصى بتدريب المفحوص على مهارات التأريض الحسي (Grounding) للعودة إلى الحاضر عند ظهور الذكريات الاقتحامية، ومناقشة خيارات العلاج النفسي المتخصص بالصدمة (مثل العلاج المعرفي السلوكي المركّز على الصدمة TF-CBT أو EMDR).`);
+                }
+                if (d2.met) {
+                    lines.push(`${n++}. للتعامل مع أعراض التجنب والعزلة: يُوصى بالعمل التدريجي على استعادة الأنشطة اليومية الممتعة وتعزيز شبكة الدعم الاجتماعي الآمنة لتقليل العزلة والتبلد الانفعالي.`);
+                }
+                if (d3.met) {
+                    lines.push(`${n++}. للتعامل مع أعراض الاستثارة والتوتر: يُوصى بتطبيق تمارين التنفس البطني العميق والاسترخاء العضلي التدريجي وتحسين عادات النوم لخفض مستوى التحفّز العصبي.`);
+                }
+            } else {
+                lines.push(`${n++}. الاستمرار في تعزيز روتين النوم الصحي والدعم الاجتماعي والأنشطة اليومية المتوازنة، مع إعادة التقييم في حال تجدّد أي أعراض مزعجة.`);
+            }
+            return lines.join('\n');
+        }
+
+        function regenerateClinicalNotes() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            state.manualNotes = false;
+            document.getElementById('clinical-notes-textarea').value = generateClinicalNotes(info, res);
+            syncPrintNotes();
+            showToast('تمت إعادة توليد التفسير والتوصيات التلقائية', 'success');
+        }
+
+        function printReport() {
+            syncPrintNotes();
+            window.print();
+        }
+
+        // 11. Saved Cases (localStorage)
+        function getSavedCases() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+            catch { return []; }
+        }
+
+        function updateSavedCount() {
+            document.getElementById('saved-count-badge').textContent = getSavedCases().length;
+        }
+
+        function saveCurrentCase() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            const list = getSavedCases();
+
+            list.unshift({
+                id: Date.now(),
+                info,
+                threshold: state.threshold,
+                scores: { ...state.scores },
+                notes: document.getElementById('clinical-notes-textarea').value,
+                totalRaw: res.totalRaw,
+                allCriteriaMet: res.allCriteriaMet
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateSavedCount();
+            showToast(`تم حفظ حالة "${info.name}" بنجاح`, 'success');
+        }
+
+        function openSavedDrawer() {
+            const container = document.getElementById('saved-cases-list');
+            const cases = getSavedCases();
+
+            if (!cases.length) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm font-bold">لا توجد حالات محفوظة حالياً</div>`;
+            } else {
+                container.innerHTML = cases.map(c => `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-extrabold text-sm text-slate-900">${escapeHtml(c.info.name)}</div>
+                                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(c.info.date)} • الدرجة: <strong class="text-petrol">${c.totalRaw}/68</strong></div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${c.allCriteriaMet ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}">${c.allCriteriaMet ? 'مستوفٍ للشروط' : 'غير مستوفٍ بالكامل'}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="loadSavedCase(${c.id})" class="touch-btn flex-1 py-1.5 rounded-lg bg-petrol hover:bg-petrol-dark text-white text-xs font-bold transition-colors">استرجاع</button>
+                            <button type="button" onclick="deleteSavedCase(${c.id})" class="touch-btn px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-bold transition-colors">حذف</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('saved-drawer-backdrop').classList.remove('hidden');
+        }
+
+        function closeSavedDrawer() {
+            document.getElementById('saved-drawer-backdrop').classList.add('hidden');
+        }
+
+        function loadSavedCase(id) {
+            const rec = getSavedCases().find(c => c.id === id);
+            if (!rec) return;
+
+            document.getElementById('case-name').value = rec.info.name === 'غير محدد' ? '' : rec.info.name;
+            document.getElementById('case-age').value = rec.info.age === 'غير محدد' ? '' : rec.info.age;
+            setGender(rec.info.gender === 'غير محدد' ? '' : rec.info.gender);
+            document.getElementById('case-address').value = rec.info.address === 'غير محدد' ? '' : rec.info.address;
+            document.getElementById('case-date').value = rec.info.date;
+
+            state.threshold = rec.threshold || 2;
+            document.getElementById('threshold-select').value = String(state.threshold);
+            state.scores = { ...rec.scores };
+            document.getElementById('clinical-notes-textarea').value = rec.notes || '';
+            state.manualNotes = Boolean(rec.notes);
+
+            closeSavedDrawer();
+            showToast(`تم استرجاع حالة "${rec.info.name}"`, 'success');
+            goToStep(3);
+        }
+
+        function deleteSavedCase(id) {
+            const updated = getSavedCases().filter(c => c.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+            updateSavedCount();
+            openSavedDrawer();
+            showToast('تم حذف الحالة', 'info');
+        }
+
+        // 12. Quick Demo & New Case Reset
+        function fillDemoCase() {
+            document.getElementById('case-name').value = 'حالة تجريبية رقم 101';
+            document.getElementById('case-age').value = '29 سنة';
+            setGender('ذكر');
+            document.getElementById('case-address').value = 'المنطقة الوسطى';
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+
+            const sample = [3, 2, 1, 3, 3, 2, 1, 2, 2, 1, 0, 3, 2, 3, 2, 3, 2];
+            PTSD_ITEMS.forEach((item, idx) => {
+                state.scores[item.id] = sample[idx];
+            });
+            state.manualNotes = false;
+
+            showToast('تمت التعبئة التجريبية بنجاح', 'success');
+            goToStep(3);
+        }
+
+        function startNewCase() {
+            ['case-name', 'case-age', 'case-address'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            setGender('');
+            state.scores = {};
+            state.currentIndex = 0;
+            state.manualNotes = false;
+            showToast('تم بدء تقييم جديد', 'info');
+            goToStep(1);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
